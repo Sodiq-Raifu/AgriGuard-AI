@@ -219,4 +219,26 @@ Untitled.ipynb
 # VS Code settings
 .vscode/
 
+# Python environments
+torch-env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+TOM2024_ImageFolder/
+TOM2024_dataset.csv
+
+# Model files
+saved_model/
+*.pth
+*.pt
+
+# Environment files
+.env
+
 # End of https://www.toptal.com/developers/gitignore/api/python,jupyternotebooks,visualstudiocode

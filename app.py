@@ -6,6 +6,8 @@ from io import BytesIO
 import requests 
 import pandas as pd
 import plotly.express as px
+import io
+
 
 
 
@@ -15,29 +17,29 @@ API_URL = "https://agriguard-ai-bli0.onrender.com/predict"
 # Define request
 
 def predict_image_api(image):
+    image_buffer = io.BytesIO()
 
-    image_buffer = BytesIO()
+    # Convert image to RGB before saving as JPEG
+    image = image.convert("RGB")
+
     image.save(image_buffer, format="JPEG")
+    image_buffer.seek(0)
 
     files = {
-        "file": (
-            "plant.jpg",
-            image_buffer.getvalue(),
-            "image/jpeg"
-        )
+        "file": ("image.jpg", image_buffer, "image/jpeg")
     }
 
     response = requests.post(
-        API_URL,
+        f"{API_URL}/predict",
         files=files
     )
 
-    result = response.json()
+    if response.status_code == 200:
+        result = response.json()
+        return result["predicted_class"], result["confidence"]
 
-    predicted_class = result["predicted_class"]
-    confidence = result["confidence"]
+    raise Exception(f"API Error: {response.text}")
 
-    return predicted_class, confidence
 
 
 

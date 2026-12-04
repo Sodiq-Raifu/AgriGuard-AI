@@ -38,8 +38,10 @@ def predict_image_api(image):
         result = response.json()
         return result["predicted_class"], result["confidence"]
 
-    raise Exception(f"API Error: {response.text}")
-
+    else:
+        st.error(f"API Error: {response.status_code}")
+        st.code(response.text)
+        st.stop()
 
 
 

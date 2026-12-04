@@ -12,7 +12,7 @@ import io
 
 
 
-API_URL = "https://agriguard-ai-bli0.onrender.com/predict"
+API_URL = "https://agriguard-ai-bli0.onrender.com"
 
 # Define request
 
